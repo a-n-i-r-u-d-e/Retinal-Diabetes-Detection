@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retinal Disease Detection</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .bg-pattern {
+            background-color: #0d1117;
+            background-image: radial-gradient(at 0% 100%, hsla(217,100%,50%,0.2) 0, transparent 50%), radial-gradient(at 100% 0%, hsla(298,100%,50%,0.2) 0, transparent 50%);
+        }
+        .card {
+            backdrop-filter: blur(8px);
+            background-color: rgba(30, 41, 59, 0.5); /* A semi-transparent dark blue */
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .card.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-pattern text-gray-100">
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-slate-900 bg-opacity-80 backdrop-blur-md shadow-lg rounded-b-xl">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-teal-400">Retinal Scan</a>
+            <div class="mt-4 sm:mt-0 flex gap-4 sm:gap-6">
+                <a href="#diabetes-section" class="text-gray-300 hover:text-white transition-colors duration-300">Diabetes Detection</a>
+                <a href="#heart-section" class="text-gray-300 hover:text-white transition-colors duration-300">Heart Disease</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Landing Page Hero Section -->
+    <header class="min-h-screen py-20 text-center flex flex-col justify-center items-center">
+        <div class="container mx-auto px-4">
+            <h1 class="text-4xl sm:text-6xl font-extrabold text-white mb-4 leading-tight">
+                AI-Powered Retinal Health Analysis
+            </h1>
+            <p class="text-lg sm:text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+                Upload your retinal image to detect early signs of common diseases.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#diabetes-section" class="bg-teal-500 hover:bg-teal-600 text-white font-bold py-3 px-8 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
+                    Check for Diabetes
+                </a>
+                <a href="#heart-section" class="bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-3 px-8 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
+                    Check for Heart Disease
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Diabetes Detection Section -->
+    <section id="diabetes-section" class="py-20 px-4">
+        <div class="container mx-auto max-w-md">
+            <div class="card p-8 rounded-2xl shadow-2xl text-center border border-gray-700 transition-transform duration-300 hover:scale-[1.02]">
+                <h2 class="text-3xl font-bold mb-6 text-teal-400">Diabetes Detection</h2>
+                <div class="mb-6">
+                    <label for="diabetesImage" class="block text-gray-300 mb-2">Upload Retinal Image</label>
+                    <input type="file" id="diabetesImage" accept="image/*" class="w-full text-gray-300 bg-slate-700 p-2 rounded-lg border border-gray-600 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                </div>
+                <button onclick="predict('diabetes')" class="w-full bg-teal-500 hover:bg-teal-600 text-white font-bold py-3 px-4 rounded-xl transition-colors duration-300 shadow-md">
+                    Predict Diabetes
+                </button>
+                <div class="mt-6 p-4 bg-slate-800 rounded-lg">
+                    <p id="diabetesResult" class="text-lg text-gray-400"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Heart Disease Section -->
+    <section id="heart-section" class="py-20 px-4">
+        <div class="container mx-auto max-w-md">
+            <div class="card p-8 rounded-2xl shadow-2xl text-center border border-gray-700 transition-transform duration-300 hover:scale-[1.02]">
+                <h2 class="text-3xl font-bold mb-6 text-indigo-400">Heart Disease Detection</h2>
+                <div class="mb-6">
+                    <label for="heartImage" class="block text-gray-300 mb-2">Upload Retinal Image</label>
+                    <input type="file" id="heartImage" accept="image/*" class="w-full text-gray-300 bg-slate-700 p-2 rounded-lg border border-gray-600 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                </div>
+                <button onclick="predict('heart')" class="w-full bg-indigo-500 hover:bg-indigo-600 text-white font-bold py-3 px-4 rounded-xl transition-colors duration-300 shadow-md">
+                    Predict Heart Disease
+                </button>
+                <div class="mt-6 p-4 bg-slate-800 rounded-lg">
+                    <p id="heartResult" class="text-lg text-gray-400"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The single script block for all JS logic -->
+    <script>
+        async function predict(type) {
+            const fileInput = document.getElementById(type + "Image");
+            const resultEl = document.getElementById(type + "Result");
+            
+            if (!fileInput.files.length) {
+                // Using a custom message box instead of alert()
+                resultEl.textContent = "Please select an image first.";
+                resultEl.style.color = '#dc2626'; // A red color for errors
+                return;
+            }
+
+            // Show a loading state
+            resultEl.textContent = "Analyzing your image...";
+            resultEl.style.color = '#3b82f6';
+
+            const formData = new FormData();
+            formData.append("file", fileInput.files[0]);
+
+            try {
+                // Placeholder for the fetch call, replace with your actual backend endpoint
+                const response = await fetch(`http://127.0.0.1:8000/predict/${type}`, {
+                    method: "POST",
+                    body: formData
+                });
+
+                const data = await response.json();
+                
+                // Display the prediction result
+                resultEl.textContent = `Prediction: ${data.prediction}`;
+                resultEl.style.color = '#10b981'; // A green color for success
+            } catch (error) {
+                console.error("Prediction failed:", error);
+                resultEl.textContent = "Prediction failed. Please check the console for details.";
+                resultEl.style.color = '#dc2626'; // A red color for errors
+            }
+        }
+
+        // JavaScript for scroll animations
+        const cards = document.querySelectorAll('.card');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                } else {
+                    entry.target.classList.remove('is-visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        cards.forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

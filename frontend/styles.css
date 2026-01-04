@@ -1,0 +1,98 @@
+body {
+  font-family: 'Poppins', sans-serif; /* A more modern font */
+  text-align: center;
+  background: linear-gradient(135deg, #1f2836, #0e121a); /* Dark, tech-like gradient */
+  color: #c5c6cc;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden; /* Prevents horizontal scroll from animations */
+}
+
+h1 {
+  color: #66fcf1; /* A bright, futuristic color */
+  padding: 20px;
+  margin: 0;
+  font-size: 2.5em;
+  letter-spacing: 2px;
+}
+
+.header-section {
+  padding: 40px 0;
+  background: rgba(0,0,0,0.2);
+  border-bottom: 2px solid #45a29e;
+  animation: slideInDown 1s ease-out; /* Animation for the header */
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.card {
+  background: rgba(40, 48, 60, 0.7); /* Translucent background */
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+  width: 300px;
+  border: 1px solid #1f2836;
+  backdrop-filter: blur(5px); /* Creates a cool frosted glass effect */
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.02); /* Lifts and slightly enlarges on hover */
+  box-shadow: 0 12px 24px rgba(0,0,0,0.5);
+}
+
+button {
+  margin-top: 20px;
+  padding: 12px 20px;
+  background: #45a29e;
+  color: #0b0c10;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease, transform 0.1s ease;
+}
+
+button:hover {
+  background: #66fcf1;
+}
+
+button:active {
+  transform: scale(0.98); /* Adds a satisfying "click" effect */
+}
+
+/* Animations */
+@keyframes slideInDown {
+  from {
+    transform: translateY(-100px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+.card:nth-child(2) {
+  animation-delay: 0.3s; /* Stagger the animation for a cooler effect */
+}
